@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kutkut Kutre — Tedha Hai Par Mera Hai! | Official Website</title>
+
+  <!-- Google Fonts: Fredoka for bold punchy display headlines, Poppins for crisp FMCG body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            kkRed: '#D91E28',
+            kkDarkRed: '#B71C1C',
+            kkOrange: '#FF6B00',
+            kkYellow: '#FFD200',
+            kkCharcoal: '#1F1B24',
+            kkGreen: '#1B8A3D',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom animations and FMCG visual polish */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(7deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-8deg); }
+    }
+    @keyframes packetFloat {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes confettiDrop {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(150px) rotate(540deg); opacity: 0; }
+    }
+
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 6.5s ease-in-out infinite; }
+    .animate-packet { animation: packetFloat 4s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* Diagonal section dividers */
+    .clip-diagonal-bottom {
+      clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+    }
+    .clip-diagonal-top {
+      clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Bold FMCG card shadow */
+    .kk-shadow {
+      box-shadow: 0 10px 25px -5px rgba(217, 30, 40, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.08);
+    }
+    .kk-btn-shadow {
+      box-shadow: 4px 4px 0px #1F1B24;
+    }
+    .kk-btn-shadow:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px #1F1B24;
+    }
+
+    /* Spin wheel transition */
+    #crunch-wheel {
+      transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.14, 0.99);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF8F0; }
+    ::-webkit-scrollbar-thumb { background: #D91E28; border-radius: 999px; }
+  </style>
+</head>
+
+<body class="bg-[#FFFDF9] text-kkCharcoal font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-kkRed shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Custom Stylized Kutkut Kutre SVG Logo -->
+        <a href="#hero-carousel" class="flex items-center group focus:outline-none" aria-label="Kutkut Kutre Home">
+          <svg class="w-44 sm:w-52 h-14 transform -rotate-2 group-hover:rotate-0 transition-transform duration-300" viewBox="0 0 280 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Crunchy Golden Stick Accent Behind -->
+            <path d="M18 60 C55 24, 110 72, 165 28 C205 6, 245 38, 266 18" stroke="#FFD200" stroke-width="11" stroke-linecap="round"/>
+            <path d="M18 60 C55 24, 110 72, 165 28 C205 6, 245 38, 266 18" stroke="#FF6B00" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 10"/>
+            <!-- Bold Red Pill Backdrop -->
+            <path d="M14 42 L30 14 L258 10 L268 48 L244 74 L24 70 Z" fill="#D91E28" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Drop Shadow Text -->
+            <text x="142" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="31" fill="#1F1B24" letter-spacing="0.5">KUTKUT KUTRE</text>
+            <!-- Main Yellow/White Wordmark -->
+            <text x="140" y="50" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="31" fill="#FFD200" stroke="#FFFFFF" stroke-width="1.2" letter-spacing="0.5">KUTKUT KUTRE</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 font-display font-semibold text-base text-kkCharcoal">
+          <a href="#flavours" class="hover:text-kkRed transition-colors">Flavours</a>
+          <a href="#recipes" class="hover:text-kkRed transition-colors">Recipes</a>
+          <a href="#ingredients" class="hover:text-kkRed transition-colors">Our Ingredients</a>
+          <a href="#campaigns" class="hover:text-kkRed transition-colors">Campaigns</a>
+          <a href="#contact" class="hover:text-kkRed transition-colors">Contact</a>
+        </nav>
+
+        <!-- Buy Online / Cart Button & Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <button id="open-cart-btn" class="relative flex items-center gap-2 bg-kkRed hover:bg-kkDarkRed text-white font-display font-bold px-4 sm:px-5 py-2.5 rounded-2xl border-2 border-kkCharcoal kk-btn-shadow transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span class="hidden sm:inline">Buy Online</span>
+            <span id="cart-badge" class="bg-kkYellow text-kkCharcoal text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center border-2 border-kkCharcoal">0</span>
+          </button>
+
+          <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl border-2 border-kkCharcoal bg-kkYellow/40 text-kkCharcoal" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-red-100">
+        <div class="flex flex-col gap-1.5 font-display font-semibold text-base">
+          <a href="#flavours" class="px-3 py-2 rounded-xl hover:bg-red-50 mobile-nav-link">Flavours</a>
+          <a href="#recipes" class="px-3 py-2 rounded-xl hover:bg-red-50 mobile-nav-link">Recipes</a>
+          <a href="#ingredients" class="px-3 py-2 rounded-xl hover:bg-red-50 mobile-nav-link">Our Ingredients</a>
+          <a href="#campaigns" class="px-3 py-2 rounded-xl hover:bg-red-50 mobile-nav-link">Campaigns</a>
+          <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-red-50 mobile-nav-link">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. FULL-WIDTH HERO CAROUSEL (3 SLIDES) ==================== -->
+  <section id="hero-carousel" class="relative overflow-hidden text-white clip-diagonal-bottom pb-16 sm:pb-24" style="background: linear-gradient(135deg, #D91E28 0%, #FF6B00 60%, #FFB300 100%); transition: background 0.6s ease;">
+
+    <!-- Subtle Floating Crunchy Sticks & Spice Accents -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
+      <svg class="absolute top-10 left-6 w-24 h-24 animate-float-slow" viewBox="0 0 100 100" fill="none">
+        <path d="M12 72 C28 38, 48 64, 62 32 C72 12, 84 28, 92 16" stroke="#FFD200" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+      <svg class="absolute bottom-20 left-1/3 w-20 h-20 animate-float-reverse" viewBox="0 0 100 100" fill="none">
+        <path d="M16 24 C36 52, 54 18, 76 58" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      </svg>
+      <svg class="absolute top-16 right-10 w-20 h-20 animate-float-reverse" viewBox="0 0 80 80" fill="none">
+        <path d="M40 6 L48 28 L72 28 L53 42 L60 66 L40 52 L20 66 L27 42 L8 28 L32 28 Z" fill="#FFD200"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+      <!-- Dynamic Slide Content -->
+      <div id="hero-slide-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[430px]">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Carousel Controls: Prev/Next Arrows & Dots -->
+      <div class="mt-8 flex items-center justify-center lg:justify-between gap-4">
+        <div id="hero-dots" class="flex items-center gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="hero-prev" class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 border-2 border-white/60 flex items-center justify-center text-white font-bold text-xl transition-all cursor-pointer" aria-label="Previous Slide">‹</button>
+          <button id="hero-next" class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 border-2 border-white/60 flex items-center justify-center text-white font-bold text-xl transition-all cursor-pointer" aria-label="Next Slide">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. "OUR FLAVOURS" PRODUCT SHOWCASE ==================== -->
+  <section id="flavours" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block bg-kkRed/10 text-kkRed font-display font-bold px-4 py-1 rounded-full text-sm tracking-wide mb-3">
+        OFFICIAL KUTKUT KUTRE CATALOGUE
+      </span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl text-kkCharcoal">
+        Our <span class="text-kkRed">Flavours</span>
+      </h2>
+      <p class="mt-3 text-gray-600 text-base sm:text-lg">
+        Explore all 8 crunchy, chatpata varieties. Tap any pack for nutrition facts, pack sizes, and quick-commerce ordering!
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div id="flavour-filters" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- 8-Product Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== 4. "CHATPATA RECIPES" SECTION ==================== -->
+  <section id="recipes" class="py-16 sm:py-24 bg-gradient-to-b from-amber-50 via-orange-50/70 to-red-50/40 border-y-4 border-kkRed/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block bg-kkOrange/15 text-kkOrange font-display font-bold px-4 py-1 rounded-full text-sm mb-3">
+          INSTANT DESI SNACK UPGRADES
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-kkCharcoal">
+          Chatpata <span class="text-kkOrange">Recipes</span>
+        </h2>
+        <p class="mt-3 text-gray-600 text-base sm:text-lg">
+          Turn your favourite Kutkut Kutre pack into a mouth-watering family feast in minutes. Click any recipe to view full steps!
+        </p>
+      </div>
+
+      <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. "TRUSTED KITCHEN INGREDIENTS / OUR STORY" ==================== -->
+  <section id="ingredients" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Story & Badges -->
+      <div class="lg:col-span-5">
+        <div class="inline-flex items-center gap-2 bg-green-100 text-kkGreen font-display font-bold px-4 py-1.5 rounded-full text-sm border border-green-300 mb-4">
+          <span class="w-4 h-4 rounded-sm border-2 border-kkGreen flex items-center justify-center bg-white">
+            <span class="w-2 h-2 rounded-full bg-kkGreen"></span>
+          </span>
+          100% VEGETARIAN • KITCHEN TRUSTED
+        </div>
+
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-kkCharcoal leading-tight">
+          Trusted Kitchen <span class="text-kkRed">Ingredients</span>
+        </h2>
+        <p class="mt-4 text-gray-600 text-base leading-relaxed">
+          Every pack of <strong>Kutkut Kutre</strong> is crafted with familiar, everyday ingredients found in every Indian kitchen—rice, corn, gram meal, and authentic handpicked spices—cooked to golden perfection for that unmistakable crunch.
+        </p>
+
+        <!-- Proudly Made in India Quality Banner -->
+        <div class="mt-6 p-4 rounded-2xl bg-gradient-to-r from-orange-50 via-white to-green-50 border-2 border-kkCharcoal/15 flex items-center gap-4 shadow-sm">
+          <div class="text-3xl">🇮🇳</div>
+          <div>
+            <div class="font-display font-bold text-lg text-kkCharcoal">Proudly Made in India</div>
+            <p class="text-xs text-gray-600">FSSAI Certified • Hygienically Packed • Zero Trans Fat</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 4 Core Ingredient Cards -->
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="bg-white p-6 rounded-3xl border-2 border-kkCharcoal/15 kk-shadow hover:-translate-y-1 transition-transform">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center text-3xl mb-4 border-2 border-amber-300">🌾</div>
+          <h3 class="font-display font-bold text-xl text-kkCharcoal">Rice (Chawal)</h3>
+          <p class="mt-1.5 text-sm text-gray-600">Finely milled rice meal gives Kutkut Kutre its light, airy, signature snap.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border-2 border-kkCharcoal/15 kk-shadow hover:-translate-y-1 transition-transform">
+          <div class="w-14 h-14 rounded-2xl bg-yellow-100 flex items-center justify-center text-3xl mb-4 border-2 border-yellow-300">🌽</div>
+          <h3 class="font-display font-bold text-xl text-kkCharcoal">Corn (Makka)</h3>
+          <p class="mt-1.5 text-sm text-gray-600">Golden corn meal delivers hearty roasted flavour and loud, satisfying crunch.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border-2 border-kkCharcoal/15 kk-shadow hover:-translate-y-1 transition-transform">
+          <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center text-3xl mb-4 border-2 border-orange-300">🥣</div>
+          <h3 class="font-display font-bold text-xl text-kkCharcoal">Dal (Gram Meal)</h3>
+          <p class="mt-1.5 text-sm text-gray-600">Wholesome besan adds authentic nutty desi warmth to every single twist.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border-2 border-kkCharcoal/15 kk-shadow hover:-translate-y-1 transition-transform">
+          <div class="w-14 h-14 rounded-2xl bg-red-100 flex items-center justify-center text-3xl mb-4 border-2 border-red-300">🌶️</div>
+          <h3 class="font-display font-bold text-xl text-kkCharcoal">Authentic Indian Spices</h3>
+          <p class="mt-1.5 text-sm text-gray-600">Secret blends of red chilli, amchur, black salt, cumin, and tangy desi herbs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. "MASTI ZONE" SPINNER & CAMPAIGNS ==================== -->
+  <section id="campaigns" class="py-16 sm:py-24 bg-kkCharcoal text-white clip-diagonal-top relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Interactive Spin the Crunch Wheel -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block bg-kkYellow text-kkCharcoal font-display font-bold px-4 py-1 rounded-full text-sm mb-3">
+          MASTI ZONE 🎯
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl">
+          Spin the <span class="text-kkYellow">Crunch Wheel</span>
+        </h2>
+        <p class="mt-2 text-gray-300">Can't decide which Kutkut Kutre to munch? Spin the wheel for your flavour destiny + a fun desi challenge!</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-10 border-2 border-kkYellow/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+        <!-- Wheel Visual -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+          <!-- Pointer Triangle -->
+          <div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-kkYellow z-20 -mb-3 drop-shadow-md"></div>
+
+          <!-- Rotating SVG Wheel -->
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+            <svg id="crunch-wheel" viewBox="0 0 300 300" class="w-full h-full drop-shadow-2xl">
+              <circle cx="150" cy="150" r="146" fill="#1F1B24" stroke="#FFD200" stroke-width="6"/>
+              <g id="wheel-slices"></g>
+              <!-- Center Hub -->
+              <circle cx="150" cy="150" r="28" fill="#FFD200" stroke="#1F1B24" stroke-width="5"/>
+              <text x="150" y="155" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="13" fill="#1F1B24">SPIN!</text>
+            </svg>
+          </div>
+
+          <button id="spin-wheel-btn" class="mt-6 bg-kkYellow hover:bg-yellow-300 text-kkCharcoal font-display font-bold text-lg px-8 py-3.5 rounded-2xl border-2 border-kkCharcoal kk-btn-shadow cursor-pointer">
+            Spin the Crunch Wheel 🎡
+          </button>
+        </div>
+
+        <!-- Spin Result Display -->
+        <div id="spin-result-box" class="lg:col-span-6 bg-white text-kkCharcoal rounded-3xl p-6 sm:p-8 border-4 border-kkYellow text-center lg:text-left">
+          <div class="text-5xl mb-3">🥨</div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-kkCharcoal">Ready for a Flavour Surprise?</h3>
+          <p class="text-gray-600 mt-2 text-sm sm:text-base">
+            Hit the <strong>Spin the Crunch Wheel</strong> button to unlock your random Kutkut Kutre flavour match and a fun chai-time challenge!
+          </p>
+        </div>
+      </div>
+
+      <!-- Campaign / TVC Highlight Cards -->
+      <div class="text-center mb-8">
+        <h3 class="font-display font-bold text-2xl sm:text-4xl">Kutkut Kutre <span class="text-kkYellow">Campaigns</span></h3>
+        <p class="text-gray-300 text-sm sm:text-base mt-1">Celebrating India's favourite tedha-medha family moments</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-br from-kkRed to-kkDarkRed rounded-3xl p-6 border-2 border-white/20 hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-4xl">👨‍👩‍👧‍👦</span>
+            <span class="bg-kkYellow text-kkCharcoal text-xs font-display font-bold px-3 py-1 rounded-full">TVC SPOTLIGHT</span>
+          </div>
+          <h4 class="font-display font-bold text-2xl">Family Fun Moments</h4>
+          <p class="text-white/90 text-sm mt-2">Because every family has a little tedha-pan! Share a ₹50 Family Pack during weekend game nights.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-kkOrange to-amber-600 rounded-3xl p-6 border-2 border-white/20 hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-4xl">☕</span>
+            <span class="bg-white text-kkCharcoal text-xs font-display font-bold px-3 py-1 rounded-full">5 PM RITUAL</span>
+          </div>
+          <h4 class="font-display font-bold text-2xl">Chai-Time Partner</h4>
+          <p class="text-white/90 text-sm mt-2">Garam adrak chai + crunchy Masala Munch = India's undefeated evening adda combo.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-purple-700 to-pink-700 rounded-3xl p-6 border-2 border-white/20 hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-4xl">🪔</span>
+            <span class="bg-kkYellow text-kkCharcoal text-xs font-display font-bold px-3 py-1 rounded-full">FESTIVE SPECIAL</span>
+          </div>
+          <h4 class="font-display font-bold text-2xl">Festive Crunch</h4>
+          <p class="text-white/90 text-sm mt-2">From Diwali card parties to cricket finals, bring out the Kutkut Kutre Festive Gift Hamper!</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 7. CONTACT KUTKUT KUTRE FORM ==================== -->
+  <section id="contact" class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-kkRed kk-shadow">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-kkRed/10 text-kkRed font-display font-bold px-4 py-1 rounded-full text-sm mb-2">
+          WE LOVE HEARING FROM YOU
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-kkCharcoal">
+          Contact <span class="text-kkRed">Kutkut Kutre</span>
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-1">Got a new flavour idea, bulk order inquiry, or feedback? Drop us a message!</p>
+      </div>
+
+      <form id="contact-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="contact-name" class="block text-sm font-bold text-kkCharcoal mb-1">Your Name</label>
+            <input type="text" id="contact-name" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-kkRed focus:outline-none font-medium" />
+          </div>
+          <div>
+            <label for="contact-email" class="block text-sm font-bold text-kkCharcoal mb-1">Email Address</label>
+            <input type="email" id="contact-email" required placeholder="e.g., aarav@example.com" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-kkRed focus:outline-none font-medium" />
+          </div>
+        </div>
+        <div>
+          <label for="contact-message" class="block text-sm font-bold text-kkCharcoal mb-1">Message / Feedback</label>
+          <textarea id="contact-message" rows="4" required placeholder="Tell us your favourite Kutkut Kutre flavour or how we can help..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-kkRed focus:outline-none font-medium"></textarea>
+        </div>
+        <button type="submit" class="w-full sm:w-auto bg-kkRed hover:bg-kkDarkRed text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl border-2 border-kkCharcoal kk-btn-shadow transition-all cursor-pointer">
+          Send Message 🚀
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 8. OFFICIAL-STYLE BRAND FOOTER ==================== -->
+  <footer class="bg-gradient-to-b from-kkRed to-kkDarkRed text-white pt-14 pb-8 border-t-4 border-kkYellow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/20">
+
+        <!-- Brand Info -->
+        <div class="md:col-span-4">
+          <div class="font-display font-bold text-3xl text-kkYellow tracking-wide">KUTKUT KUTRE</div>
+          <p class="text-white/90 text-sm mt-2 leading-relaxed">
+            <em>Tedha Hai Par Mera Hai!</em> India's most loved chatpata, crunchy snack crafted with trusted kitchen ingredients and bold desi spices.
+          </p>
+          <div class="mt-4 flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 bg-white text-kkGreen text-xs font-bold px-3 py-1 rounded-lg">
+              <span class="w-2.5 h-2.5 rounded-full bg-kkGreen"></span> 100% VEG
+            </span>
+            <span class="bg-kkYellow text-kkCharcoal text-xs font-bold px-3 py-1 rounded-lg">FSSAI CERTIFIED</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-4">
+          <h3 class="font-display font-bold text-xl text-kkYellow mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-white/90">
+            <li><a href="#flavours" class="hover:underline">Our Flavours</a></li>
+            <li><a href="#recipes" class="hover:underline">Chatpata Recipes</a></li>
+            <li><a href="#ingredients" class="hover:underline">Trusted Ingredients</a></li>
+            <li><a href="#campaigns" class="hover:underline">Masti Zone & Campaigns</a></li>
+            <li><a href="#contact" class="hover:underline">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div class="md:col-span-4">
+          <h3 class="font-display font-bold text-xl text-kkYellow mb-3">Customer Care</h3>
+          <p class="text-sm text-white/90">Have a question about our products? Reach out to Kutkut Kutre Consumer Care:</p>
+          <div class="mt-3 space-y-1.5 text-sm font-semibold">
+            <div>📧 <a href="mailto:care@kutkutkutre.in" class="hover:underline">care@kutkutkutre.in</a></div>
+            <div>📞 Toll-Free: 1800-KUT-KUTRE</div>
+            <div class="text-xs text-white/75 font-normal">Mon–Sat, 9:00 AM – 6:00 PM IST</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="pt-6 text-center text-xs text-white/85">
+        © 2026 Kutkut Kutre Foods Pvt. Ltd. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div id="product-modal-content" class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border-4 border-kkCharcoal animate-pop relative">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ==================== RECIPE DETAIL MODAL ==================== -->
+  <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div id="recipe-modal-content" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-4 border-kkCharcoal animate-pop relative">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT SHOPPING CART DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm">
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl border-l-4 border-kkCharcoal flex flex-col">
+      <!-- Header -->
+      <div class="p-5 bg-kkRed text-white flex items-center justify-between border-b-4 border-kkCharcoal">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🛒</span>
+          <h2 class="font-display font-bold text-2xl">Kutkut Kutre Cart</h2>
+        </div>
+        <button id="close-cart-btn" class="w-9 h-9 rounded-xl bg-black/25 hover:bg-black/40 flex items-center justify-center font-bold text-xl cursor-pointer" aria-label="Close Cart">✕</button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Cart Footer -->
+      <div id="cart-footer" class="p-5 bg-amber-50 border-t-4 border-kkCharcoal">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-display font-bold text-lg text-gray-700">Subtotal</span>
+          <span id="cart-total-price" class="font-display font-bold text-2xl text-kkCharcoal">₹0</span>
+        </div>
+        <button id="place-order-btn" class="w-full bg-kkGreen hover:bg-green-700 text-white font-display font-bold text-lg py-3.5 rounded-2xl border-2 border-kkCharcoal kk-btn-shadow cursor-pointer">
+          Place Order 🚀
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. PRODUCT CATALOGUE DATA (8 DISTINCT PRODUCTS)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 'masala-munch',
+        name: 'Masala Munch',
+        category: 'Classic Range',
+        tagline: 'Tedha Hai Par Mera Hai! Asli Chatpata Crunch',
+        desc: 'The iconic orange-red Kutkut Kutre classic! Loaded with bold Indian masala, tangy amchur, and unmistakable golden crunch.',
+        gradient: 'linear-gradient(135deg, #D91E28 0%, #FF6B00 60%, #FFB300 100%)',
+        primary: '#FF5722',
+        secondary: '#D91E28',
+        accent: '#FFD200',
+        spiceLevel: 3,
+        spiceLabel: 'Medium-High Masala',
+        challenge: 'Share a pack with your best friend without taking the last piece!',
+        ingredients: 'Rice Meal (44%), Edible Vegetable Oil, Corn Meal (18%), Gram Meal (8%), Indian Spices & Condiments (Red Chilli, Amchur, Black Salt, Cumin, Coriander, Ginger).',
+        nutrition: { energy: '548 kcal', protein: '6.4 g', carbs: '56.2 g', fat: '33.1 g', sodium: '780 mg' }
+      },
+      {
+        id: 'green-chutney',
+        name: 'Green Chutney Rajasthani Style',
+        category: 'Classic Range',
+        tagline: 'Rajasthani Style Desi Zayka!',
+        desc: 'Refreshing mint, fresh coriander, and spicy Rajasthani green chilli chutney flavour packed into every crispy stick.',
+        gradient: 'linear-gradient(135deg, #1B8A3D 0%, #14632C 55%, #4CAF50 100%)',
+        primary: '#1B8A3D',
+        secondary: '#0E5A25',
+        accent: '#D4FF00',
+        spiceLevel: 3,
+        spiceLabel: 'Zesty Mint & Chilli',
+        challenge: 'Pair this pack with hot masala chai at 5 PM sharp!',
+        ingredients: 'Rice Meal (45%), Edible Vegetable Oil, Corn Meal (18%), Gram Meal (8%), Rajasthani Chutney Seasoning (Mint, Coriander, Green Chilli, Mango Powder, Rock Salt).',
+        nutrition: { energy: '542 kcal', protein: '6.2 g', carbs: '57.0 g', fat: '32.4 g', sodium: '740 mg' }
+      },
+      {
+        id: 'chilli-chatka',
+        name: 'Chilli Chatka',
+        category: 'Classic Range',
+        tagline: 'Teekha Twist, Full Masti!',
+        desc: 'Fiery Guntur red chillies meet tangy chatpata spices for true spice daredevils. Crunchy, bold, and unstoppable!',
+        gradient: 'linear-gradient(135deg, #8E0000 0%, #D91E28 55%, #1F1B24 100%)',
+        primary: '#C62828',
+        secondary: '#1F1B24',
+        accent: '#FFD200',
+        spiceLevel: 5,
+        spiceLabel: 'Fiery Hot!',
+        challenge: 'Eat 5 sticks in a row without reaching for water!',
+        ingredients: 'Rice Meal (43%), Edible Vegetable Oil, Corn Meal (18%), Gram Meal (8%), Chilli Chatka Seasoning (Guntur Chilli, Garlic, Onion, Tamarind, Black Pepper).',
+        nutrition: { energy: '551 kcal', protein: '6.5 g', carbs: '55.8 g', fat: '33.5 g', sodium: '810 mg' }
+      },
+      {
+        id: 'naughty-tomato',
+        name: 'Naughty Tomato',
+        category: 'Classic Range',
+        tagline: 'Sweet, Tangy & Totally Chatpata!',
+        desc: 'Juicy tangy tomato dusted with playful desi spices. A fun-filled flavour that kids and adults both fight over!',
+        gradient: 'linear-gradient(135deg, #E53935 0%, #FF5252 60%, #FF8A65 100%)',
+        primary: '#E53935',
+        secondary: '#B71C1C',
+        accent: '#FFF176',
+        spiceLevel: 2,
+        spiceLabel: 'Mild & Tangy',
+        challenge: 'Create a 2-minute tomato bhel using this pack!',
+        ingredients: 'Rice Meal (45%), Edible Vegetable Oil, Corn Meal (18%), Gram Meal (8%), Tomato Seasoning (Tomato Powder, Sugar, Citric Acid, Mild Chilli, Clove).',
+        nutrition: { energy: '545 kcal', protein: '6.1 g', carbs: '57.5 g', fat: '32.0 g', sodium: '720 mg' }
+      },
+      {
+        id: 'solid-masti',
+        name: 'Solid Masti Twisteez',
+        category: 'Desi Specials',
+        tagline: 'Twisted Shapes, Solid Desi Masti!',
+        desc: 'Fun spiral-twisted crunch coated in a rich, mildly spiced butter-masala blend. Extra crunchy, extra masti!',
+        gradient: 'linear-gradient(135deg, #F57F17 0%, #FFB300 60%, #FF6B00 100%)',
+        primary: '#FFA000',
+        secondary: '#E65100',
+        accent: '#FFFDE7',
+        spiceLevel: 2,
+        spiceLabel: 'Mild Masala Twist',
+        challenge: 'Balance a Twisteez on your nose for 5 seconds before eating it!',
+        ingredients: 'Rice Meal (44%), Edible Vegetable Oil, Corn Meal (20%), Gram Meal (7%), Solid Masti Seasoning (Cumin, Turmeric, Sweet Paprika, Mild Chilli, Desi Herbs).',
+        nutrition: { energy: '550 kcal', protein: '6.3 g', carbs: '56.8 g', fat: '33.0 g', sodium: '710 mg' }
+      },
+      {
+        id: 'schezwan-chutney',
+        name: 'Schezwan Chutney',
+        category: 'Desi Specials',
+        tagline: 'Desi Chinese Street-Style Kick!',
+        desc: 'Smoky red chilli, toasted garlic, and zesty Indo-Chinese Schezwan chutney flavour on every crunchy bite.',
+        gradient: 'linear-gradient(135deg, #B71C1C 0%, #880E4F 55%, #FF6F00 100%)',
+        primary: '#B71C1C',
+        secondary: '#5D001E',
+        accent: '#FFD200',
+        spiceLevel: 4,
+        spiceLabel: 'Garlicky & Spicy',
+        challenge: 'Top your next bowl of instant noodles with crushed Schezwan Kutkut Kutre!',
+        ingredients: 'Rice Meal (44%), Edible Vegetable Oil, Corn Meal (18%), Gram Meal (8%), Schezwan Seasoning (Red Chilli, Garlic, Ginger, Soy Sauce Powder, Sichuan Pepper).',
+        nutrition: { energy: '549 kcal', protein: '6.4 g', carbs: '56.0 g', fat: '33.2 g', sodium: '800 mg' }
+      },
+      {
+        id: 'playz-puffcorn',
+        name: 'Playz Puffcorn – Yummy Cheese',
+        category: 'Playz Puffs',
+        tagline: 'Light, Airy & Melt-in-Mouth Cheese!',
+        desc: 'Super light, fluffy corn puffs drenched in rich, creamy yummy cheese. Zero mess, 100% cheesy happiness!',
+        gradient: 'linear-gradient(135deg, #0277BD 0%, #039BE5 55%, #FFD200 100%)',
+        primary: '#FFB300',
+        secondary: '#0277BD',
+        accent: '#FFFFFF',
+        spiceLevel: 1,
+        spiceLabel: 'Cheesy & Mild',
+        challenge: 'Toss a puff in the air and catch it in your mouth!',
+        ingredients: 'Corn Meal (52%), Edible Vegetable Oil, Rice Meal (12%), Cheese Seasoning (Cheese Powder, Milk Solids, Salt, Mild Herbs).',
+        nutrition: { energy: '536 kcal', protein: '6.8 g', carbs: '58.4 g', fat: '30.5 g', sodium: '690 mg' }
+      },
+      {
+        id: 'hyderabadi-hungama',
+        name: 'Hyderabadi Hungama',
+        category: 'Desi Specials',
+        tagline: 'Royal Nizami Spice Blast!',
+        desc: 'Aromatic Hyderabadi spices with hints of roasted onion, mint, cardamom, and black pepper. A truly shahi crunch!',
+        gradient: 'linear-gradient(135deg, #4A148C 0%, #7B1FA2 55%, #FFD200 100%)',
+        primary: '#6A1B9A',
+        secondary: '#38006B',
+        accent: '#FFD200',
+        spiceLevel: 4,
+        spiceLabel: 'Rich Royal Spice',
+        challenge: 'Host a Bollywood trivia round with this pack as the prize!',
+        ingredients: 'Rice Meal (44%), Edible Vegetable Oil, Corn Meal (18%), Gram Meal (8%), Hyderabadi Masala (Cardamom, Clove, Cinnamon, Fried Onion, Mint, Red Chilli).',
+        nutrition: { energy: '549 kcal', protein: '6.6 g', carbs: '55.9 g', fat: '33.2 g', sodium: '790 mg' }
+      }
+    ];
+
+    const PACK_SIZES = [
+      { label: '₹5', weight: '20g', price: 5 },
+      { label: '₹10', weight: '40g', price: 10 },
+      { label: '₹20', weight: '85g', price: 20 },
+      { label: '₹50', weight: '195g Family', price: 50 }
+    ];
+
+    const HERO_SLIDES = [
+      PRODUCTS[0], // Masala Munch
+      PRODUCTS[1], // Green Chutney
+      PRODUCTS[2]  // Chilli Chatka
+    ];
+
+    // =========================================================================
+    // 2. CHATPATA RECIPES DATA (4 RECIPES)
+    // =========================================================================
+    const RECIPES = [
+      {
+        id: 'street-bhel',
+        title: 'Kutkut Kutre Street Bhel',
+        prepTime: '5 Mins',
+        servings: '2–3 Servings',
+        bestWith: 'Masala Munch',
+        emoji: '🥗',
+        badgeColor: 'bg-red-100 text-kkRed',
+        ingredients: [
+          '1 pack Kutkut Kutre Masala Munch (₹20)',
+          '1 finely chopped onion & 1 chopped tomato',
+          '2 tbsp boiled sweet corn & 1 green chilli',
+          '1 tbsp tamarind chutney & 1 tsp green chutney',
+          'Fresh coriander, nylon sev & half a lemon'
+        ],
+        steps: [
+          'Empty the Kutkut Kutre Masala Munch into a large mixing bowl and lightly crush a few pieces.',
+          'Add chopped onion, tomato, sweet corn, and green chilli.',
+          'Drizzle tamarind chutney, green chutney, and a pinch of chaat masala.',
+          'Squeeze fresh lemon juice, toss gently for 10 seconds, garnish with sev & coriander, and serve immediately!'
+        ]
+      },
+      {
+        id: 'paneer-tikka',
+        title: 'Crunchy Kutkut Kutre Paneer Tikka',
+        prepTime: '15 Mins',
+        servings: '3 Servings',
+        bestWith: 'Chilli Chatka',
+        emoji: '🍢',
+        badgeColor: 'bg-orange-100 text-kkOrange',
+        ingredients: [
+          '1 pack crushed Kutkut Kutre Chilli Chatka (₹20)',
+          '200g paneer cubes & diced bell peppers',
+          '3 tbsp thick hung curd + 1 tsp tandoori masala',
+          '1 tsp ginger-garlic paste & 1 tbsp oil'
+        ],
+        steps: [
+          'Crush the Kutkut Kutre Chilli Chatka into coarse golden crumbs on a plate.',
+          'Marinate paneer cubes in hung curd, tandoori masala, and ginger-garlic paste for 5 minutes.',
+          'Roll each marinated paneer cube in the crushed Kutkut Kutre crumbs until evenly coated.',
+          'Pan-sear or air-fry at 190°C for 8 minutes until super crispy. Serve hot with mint dip!'
+        ]
+      },
+      {
+        id: 'masala-corn-chaat',
+        title: 'Masala Corn & Kutkut Kutre Chaat',
+        prepTime: '6 Mins',
+        servings: '2 Servings',
+        bestWith: 'Green Chutney Rajasthani Style',
+        emoji: '🌽',
+        badgeColor: 'bg-green-100 text-kkGreen',
+        ingredients: [
+          '1 pack Kutkut Kutre Green Chutney (₹20)',
+          '1 cup hot steamed sweet corn kernels',
+          '1 tsp melted butter & 1/2 tsp black salt',
+          '2 tbsp pomegranate seeds & chopped mint'
+        ],
+        steps: [
+          'Toss hot steamed sweet corn with melted butter and black salt in a bowl.',
+          'Add Kutkut Kutre Green Chutney sticks right before serving so they stay extra crunchy.',
+          'Top with pomegranate seeds, chopped mint, and a squeeze of lime.',
+          'Mix lightly and enjoy a sweet, tangy, spicy chaat explosion!'
+        ]
+      },
+      {
+        id: 'loaded-nachos',
+        title: 'Loaded Cheesy Kutkut Kutre Nachos',
+        prepTime: '8 Mins',
+        servings: '3–4 Servings',
+        bestWith: 'Playz Puffcorn / Naughty Tomato',
+        emoji: '🧀',
+        badgeColor: 'bg-yellow-100 text-amber-800',
+        ingredients: [
+          '1 pack Kutkut Kutre Naughty Tomato (₹20)',
+          '1/2 cup grated mozzarella & cheddar cheese',
+          '2 tbsp salsa, sliced jalapeños & olives',
+          '2 tbsp sour cream or chipotle mayo'
+        ],
+        steps: [
+          'Spread Kutkut Kutre Naughty Tomato evenly across a microwave-safe platter.',
+          'Spoon salsa, jalapeños, and olives over the top.',
+          'Cover generously with grated cheese and microwave for 60 seconds until bubbly and melted.',
+          'Drizzle with chipotle mayo and dig in immediately during movie night!'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let currentSlideIdx = 0;
+    let slideInterval = null;
+    let activeCategory = 'All';
+    let modalSelectedPrice = 20;
+    let cart = []; // [{ key, id, name, sizeLabel, price, qty, color }]
+    let currentWheelRotation = 0;
+    let isSpinning = false;
+
+    // =========================================================================
+    // 4. GLOSSY FOIL SVG SNACK PACKET GENERATOR
+    // =========================================================================
+    function generatePacketSVG(product, className = 'w-full h-auto') {
+      const uid = product.id + '-' + Math.random().toString(36).slice(2, 6);
+      return `
+        <svg class="${className}" viewBox="0 0 240 315" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="foil-${uid}" x1="0" y1="0" x2="240" y2="315" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${product.primary}"/>
+              <stop offset="100%" stop-color="${product.secondary}"/>
+            </linearGradient>
+            <linearGradient id="gloss-${uid}" x1="20" y1="15" x2="200" y2="290" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+              <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+              <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Top Crimped Foil Edge -->
+          <rect x="24" y="6" width="192" height="22" rx="4" fill="${product.secondary}" stroke="#1F1B24" stroke-width="3.5"/>
+          <path d="M36 6V28 M50 6V28 M64 6V28 M78 6V28 M92 6V28 M106 6V28 M120 6V28 M134 6V28 M148 6V28 M162 6V28 M176 6V28 M190 6V28 M204 6V28" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+
+          <!-- Bottom Crimped Foil Edge -->
+          <rect x="24" y="285" width="192" height="22" rx="4" fill="${product.secondary}" stroke="#1F1B24" stroke-width="3.5"/>
+          <path d="M36 285V307 M50 285V307 M64 285V307 M78 285V307 M92 285V307 M106 285V307 M120 285V307 M134 285V307 M148 285V307 M162 285V307 M176 285V307 M190 285V307 M204 285V307" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+
+          <!-- Main Pillow Foil Body -->
+          <rect x="18" y="25" width="204" height="262" rx="22" fill="url(#foil-${uid})" stroke="#1F1B24" stroke-width="4"/>
+
+          <!-- Dynamic Burst Behind Logo -->
+          <circle cx="120" cy="112" r="68" fill="${product.accent}" fill-opacity="0.22"/>
+
+          <!-- Indian 100% Vegetarian Mark (Green Dot in Square) -->
+          <rect x="186" y="38" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#1B8A3D" stroke-width="2.2"/>
+          <circle cx="196" cy="48" r="5" fill="#1B8A3D"/>
+
+          <!-- Kutkut Kutre Angled Brand Logo -->
+          <g transform="rotate(-5 120 96)">
+            <rect x="30" y="64" width="180" height="54" rx="14" fill="#D91E28" stroke="#FFFFFF" stroke-width="3.5"/>
+            <text x="120" y="99" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#FFD200" letter-spacing="0.4">KUTKUT KUTRE</text>
+          </g>
+
+          <!-- Flavour Ribbon -->
+          <rect x="28" y="134" width="184" height="34" rx="10" fill="#1F1B24"/>
+          <text x="120" y="155" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="12.5" fill="${product.accent}">${product.name.toUpperCase().slice(0, 22)}</text>
+
+          <!-- Crunchy Golden Sticks Illustration -->
+          <g>
+            <path d="M54 242 C70 208, 86 228, 104 198" stroke="#FFD200" stroke-width="14" stroke-linecap="round"/>
+            <path d="M54 242 C70 208, 86 228, 104 198" stroke="#FF6B00" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+
+            <path d="M92 254 C112 222, 134 242, 154 206" stroke="#FFC107" stroke-width="15" stroke-linecap="round"/>
+            <path d="M92 254 C112 222, 134 242, 154 206" stroke="#D91E28" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+
+            <path d="M138 250 C158 224, 174 238, 190 212" stroke="#FFB300" stroke-width="13" stroke-linecap="round"/>
+          </g>
+
+          <!-- Bottom Tagline -->
+          <text x="120" y="275" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="9.5" fill="#FFFFFF" letter-spacing="0.8">TEDHA HAI PAR MERA HAI!</text>
+
+          <!-- Metallic Gloss Overlay -->
+          <rect x="20" y="27" width="200" height="258" rx="20" fill="url(#gloss-${uid})" pointer-events="none"/>
+        </svg>
+      `;
+    }
+
+    function renderSpiceMeter(level) {
+      return Array.from({ length: 5 }, (_, i) => `<span class="${i < level ? 'opacity-100' : 'opacity-20'}">🌶️</span>`).join('');
+    }
+
+    // =========================================================================
+    // 5. HERO CAROUSEL LOGIC (3 SLIDES + AUTO-PLAY)
+    // =========================================================================
+    function renderHeroSlide() {
+      const slide = HERO_SLIDES[currentSlideIdx];
+      const section = document.getElementById('hero-carousel');
+      section.style.background = slide.gradient;
+
+      document.getElementById('hero-slide-content').innerHTML = `
+        <div class="lg:col-span-7 text-center lg:text-left animate-pop">
+          <div class="inline-flex items-center gap-2 bg-kkCharcoal/80 text-kkYellow px-4 py-1.5 rounded-full font-display font-bold text-xs sm:text-sm tracking-wide mb-4 border-2 border-kkYellow">
+            <span>🔥</span>
+            <span>OFFICIAL KUTKUT KUTRE COMPANY</span>
+          </div>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight drop-shadow-md">
+            Kutkut Kutre <span class="text-kkYellow">${slide.name}</span>
+          </h1>
+          <p class="mt-3 font-display font-semibold text-xl sm:text-2xl text-white/95">
+            "${slide.tagline}"
+          </p>
+          <p class="mt-3 text-white/90 text-sm sm:text-base max-w-xl mx-auto lg:mx-0">
+            ${slide.desc}
+          </p>
+          <div class="mt-7 flex flex-wrap justify-center lg:justify-start gap-4">
+            <a href="#flavours" class="bg-kkYellow hover:bg-yellow-300 text-kkCharcoal font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl border-2 border-kkCharcoal kk-btn-shadow transition-all">
+              Explore Flavours 👇
+            </a>
+            <button onclick="addToCart('${slide.id}', 20)" class="bg-kkCharcoal hover:bg-black text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl border-2 border-white/80 kk-btn-shadow transition-all cursor-pointer">
+              Order Now • ₹20 🛒
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col items-center justify-center animate-pop">
+          <div class="relative w-56 sm:w-68 md:w-72 animate-packet">
+            <div class="absolute inset-4 bg-white/30 blur-3xl rounded-full"></div>
+            <div class="relative z-10 drop-shadow-2xl">
+              ${generatePacketSVG(slide)}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Render Dots
+      document.getElementById('hero-dots').innerHTML = HERO_SLIDES.map((_, i) => `
+        <button onclick="goToSlide(${i})" class="h-3 rounded-full transition-all cursor-pointer ${i === currentSlideIdx ? 'w-10 bg-kkYellow' : 'w-3 bg-white/50 hover:bg-white/80'}" aria-label="Go to slide ${i + 1}"></button>
+      `).join('');
+    }
+
+    window.goToSlide = function(idx) {
+      currentSlideIdx = idx;
+      renderHeroSlide();
+      resetAutoPlay();
+    };
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % HERO_SLIDES.length;
+      renderHeroSlide();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHeroSlide();
+    }
+
+    function resetAutoPlay() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 5500);
+    }
+
+    document.getElementById('hero-next').addEventListener('click', () => { nextSlide(); resetAutoPlay(); });
+    document.getElementById('hero-prev').addEventListener('click', () => { prevSlide(); resetAutoPlay(); });
+
+    // =========================================================================
+    // 6. PRODUCT SHOWCASE & FILTER TABS
+    // =========================================================================
+    const CATEGORIES = ['All', 'Classic Range', 'Playz Puffs', 'Desi Specials'];
+
+    function renderFilters() {
+      document.getElementById('flavour-filters').innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button onclick="setCategory('${cat}')" class="px-5 py-2.5 rounded-full font-display font-bold text-sm sm:text-base border-2 transition-all cursor-pointer ${
+            active
+              ? 'bg-kkRed text-white border-kkCharcoal kk-btn-shadow'
+              : 'bg-white text-kkCharcoal border-gray-200 hover:border-kkRed'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.setCategory = function(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProductsGrid();
+    };
+
+    function renderProductsGrid() {
+      const list = activeCategory === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
+      document.getElementById('products-grid').innerHTML = list.map(p => `
+        <div onclick="openProductModal('${p.id}')" class="bg-white rounded-3xl border-2 border-kkCharcoal/15 kk-shadow hover:-translate-y-1.5 transition-all overflow-hidden flex flex-col cursor-pointer group">
+          <div class="relative p-5 flex flex-col items-center justify-center" style="background: ${p.gradient};">
+            <span class="absolute top-3 left-3 bg-kkCharcoal/85 text-kkYellow text-[11px] font-display font-bold px-2.5 py-1 rounded-full">${p.category}</span>
+            <div class="w-36 sm:w-40 mt-4 transform group-hover:scale-105 group-hover:-rotate-2 transition-transform duration-300">
+              ${generatePacketSVG(p)}
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-kkCharcoal group-hover:text-kkRed transition-colors">${p.name}</h3>
+              <p class="text-xs text-gray-500 mt-1 line-clamp-2">${p.tagline}</p>
+              <div class="mt-2.5 text-xs flex items-center gap-1.5">
+                <span class="font-semibold text-gray-600">Spice:</span>
+                <span>${renderSpiceMeter(p.spiceLevel)}</span>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+              <span class="font-display font-bold text-sm text-kkRed">Starts at ₹5</span>
+              <span class="text-xs font-bold bg-kkYellow/40 text-kkCharcoal px-3 py-1 rounded-full">View Details →</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. PRODUCT DETAIL MODAL
+    // =========================================================================
+    window.openProductModal = function(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      modalSelectedPrice = 20; // Reset default to ₹20
+      renderProductModalContent(p);
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    function renderProductModalContent(p) {
+      document.getElementById('product-modal-content').innerHTML = `
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white text-kkCharcoal font-bold text-lg border-2 border-kkCharcoal hover:bg-kkYellow cursor-pointer">✕</button>
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <!-- Left Packet Visual -->
+          <div class="md:col-span-5 p-6 flex flex-col items-center justify-center" style="background: ${p.gradient};">
+            <div class="w-44">${generatePacketSVG(p)}</div>
+            <div class="mt-3 bg-white/95 text-kkCharcoal px-3.5 py-1.5 rounded-full text-xs font-bold border border-kkCharcoal">
+              ${renderSpiceMeter(p.spiceLevel)} ${p.spiceLabel}
+            </div>
+          </div>
+
+          <!-- Right Details -->
+          <div class="md:col-span-7 p-6">
+            <span class="text-xs font-bold uppercase tracking-wider bg-red-100 text-kkRed px-3 py-1 rounded-full">${p.category}</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-kkCharcoal mt-2">${p.name}</h3>
+            <p class="text-gray-600 text-sm mt-1.5">${p.desc}</p>
+
+            <!-- Pack Size Selector -->
+            <div class="mt-4">
+              <div class="text-xs font-bold uppercase text-gray-500 mb-2">Choose Pack Size:</div>
+              <div class="grid grid-cols-4 gap-2">
+                ${PACK_SIZES.map(s => `
+                  <button onclick="selectModalSize('${p.id}', ${s.price})" class="py-2 px-1 rounded-xl border-2 font-display font-bold text-sm transition-all cursor-pointer ${
+                    modalSelectedPrice === s.price
+                      ? 'bg-kkYellow text-kkCharcoal border-kkCharcoal'
+                      : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-kkRed'
+                  }">
+                    ${s.label}
+                    <span class="block text-[10px] font-sans font-normal">${s.weight}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Add to Cart -->
+            <button onclick="addToCart('${p.id}', ${modalSelectedPrice}); closeProductModal();" class="mt-4 w-full bg-kkRed hover:bg-kkDarkRed text-white font-display font-bold text-lg py-3 rounded-2xl border-2 border-kkCharcoal kk-btn-shadow cursor-pointer">
+              Add to Cart • ₹${modalSelectedPrice} 🛒
+            </button>
+
+            <!-- Quick-Commerce Availability Badges -->
+            <div class="mt-4">
+              <div class="text-[11px] font-bold uppercase text-gray-500 mb-1.5">Also Available in 10 Mins On:</div>
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-[#F8CB46] text-black">Blinkit</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#3C006B] text-white">Zepto</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#FC8019] text-white">Instamart</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#84C225] text-white">BigBasket</span>
+              </div>
+            </div>
+
+            <!-- Ingredients -->
+            <div class="mt-4 bg-amber-50 p-3 rounded-xl border border-amber-200">
+              <div class="font-display font-bold text-xs text-kkCharcoal mb-1">🌶️ Ingredients</div>
+              <p class="text-[11px] text-gray-700 leading-relaxed">${p.ingredients}</p>
+            </div>
+
+            <!-- Nutrition Facts Table -->
+            <div class="mt-3">
+              <div class="font-display font-bold text-xs text-kkCharcoal mb-1.5">📊 Nutrition Facts (per 100g)</div>
+              <div class="grid grid-cols-5 gap-1.5 text-center">
+                <div class="bg-gray-50 p-1.5 rounded-lg border"><div class="text-[10px] text-gray-500">Energy</div><div class="font-bold text-[11px]">${p.nutrition.energy}</div></div>
+                <div class="bg-gray-50 p-1.5 rounded-lg border"><div class="text-[10px] text-gray-500">Protein</div><div class="font-bold text-[11px]">${p.nutrition.protein}</div></div>
+                <div class="bg-gray-50 p-1.5 rounded-lg border"><div class="text-[10px] text-gray-500">Carbs</div><div class="font-bold text-[11px]">${p.nutrition.carbs}</div></div>
+                <div class="bg-gray-50 p-1.5 rounded-lg border"><div class="text-[10px] text-gray-500">Fat</div><div class="font-bold text-[11px]">${p.nutrition.fat}</div></div>
+                <div class="bg-gray-50 p-1.5 rounded-lg border"><div class="text-[10px] text-gray-500">Sodium</div><div class="font-bold text-[11px]">${p.nutrition.sodium}</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectModalSize = function(productId, price) {
+      modalSelectedPrice = price;
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (p) renderProductModalContent(p);
+    };
+
+    window.closeProductModal = function() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('product-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'product-modal') closeProductModal();
+    });
+
+    // =========================================================================
+    // 8. CHATPATA RECIPES GRID & MODAL
+    // =========================================================================
+    function renderRecipesGrid() {
+      document.getElementById('recipes-grid').innerHTML = RECIPES.map(r => `
+        <div onclick="openRecipeModal('${r.id}')" class="bg-white rounded-3xl p-6 border-2 border-kkCharcoal/15 kk-shadow hover:-translate-y-1.5 transition-all flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-4xl">${r.emoji}</span>
+              <span class="${r.badgeColor} font-display font-bold text-xs px-3 py-1 rounded-full">⏱️ ${r.prepTime}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-kkCharcoal group-hover:text-kkRed transition-colors">${r.title}</h3>
+            <p class="text-xs font-semibold text-kkOrange mt-1">Best with: ${r.bestWith}</p>
+            <p class="text-xs text-gray-500 mt-2">🍽️ ${r.servings}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gray-100 font-display font-bold text-sm text-kkRed flex items-center justify-between">
+            <span>View Full Recipe</span>
+            <span>→</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.openRecipeModal = function(recipeId) {
+      const r = RECIPES.find(item => item.id === recipeId);
+      if (!r) return;
+      document.getElementById('recipe-modal-content').innerHTML = `
+        <button onclick="closeRecipeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-100 hover:bg-kkYellow text-kkCharcoal font-bold text-lg border-2 border-kkCharcoal cursor-pointer">✕</button>
+        <div class="p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-4xl">${r.emoji}</span>
+            <div>
+              <span class="${r.badgeColor} font-display font-bold text-xs px-3 py-1 rounded-full">⏱️ ${r.prepTime} • 🍽️ ${r.servings}</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-kkCharcoal mt-1">${r.title}</h3>
+            </div>
+          </div>
+
+          <div class="mt-5 bg-amber-50 p-4 rounded-2xl border border-amber-200">
+            <h4 class="font-display font-bold text-base text-kkCharcoal mb-2">🛒 Ingredients</h4>
+            <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+              ${r.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="mt-5">
+            <h4 class="font-display font-bold text-base text-kkCharcoal mb-3">👨‍🍳 Step-by-Step Instructions</h4>
+            <div class="space-y-3">
+              ${r.steps.map((step, i) => `
+                <div class="flex items-start gap-3 text-sm text-gray-700">
+                  <span class="w-6 h-6 rounded-full bg-kkRed text-white font-display font-bold text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+                  <span>${step}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeRecipeModal = function() {
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('recipe-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'recipe-modal') closeRecipeModal();
+    });
+
+    // =========================================================================
+    // 9. INTERACTIVE "SPIN THE CRUNCH WHEEL"
+    // =========================================================================
+    function buildWheelSVG() {
+      const slicesGroup = document.getElementById('wheel-slices');
+      const count = PRODUCTS.length;
+      const sliceAngle = 360 / count;
+      const radius = 140;
+      const cx = 150, cy = 150;
+
+      slicesGroup.innerHTML = PRODUCTS.map((p, i) => {
+        const startAngle = (i * sliceAngle - 90) * (Math.PI / 180);
+        const endAngle = ((i + 1) * sliceAngle - 90) * (Math.PI / 180);
+        const x1 = cx + radius * Math.cos(startAngle);
+        const y1 = cy + radius * Math.sin(startAngle);
+        const x2 = cx + radius * Math.cos(endAngle);
+        const y2 = cy + radius * Math.sin(endAngle);
+        const midAngle = (i * sliceAngle + sliceAngle / 2 - 90);
+        const tx = cx + (radius * 0.65) * Math.cos(midAngle * Math.PI / 180);
+        const ty = cy + (radius * 0.65) * Math.sin(midAngle * Math.PI / 180);
+
+        return `
+          <path d="M${cx},${cy} L${x1},${y1} A${radius},${radius} 0 0,1 ${x2},${y2} Z" fill="${p.primary}" stroke="#1F1B24" stroke-width="2"/>
+          <text x="${tx}" y="${ty}" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midAngle + 90} ${tx} ${ty})">
+            ${p.name.split(' ')[0]}
+          </text>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('spin-wheel-btn').addEventListener('click', () => {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const randomIndex = Math.floor(Math.random() * PRODUCTS.length);
+      const sliceAngle = 360 / PRODUCTS.length;
+      // Align chosen slice with top pointer (0 deg)
+      const targetAngle = 360 - (randomIndex * sliceAngle + sliceAngle / 2);
+      const extraSpins = 360 * 5;
+      currentWheelRotation = currentWheelRotation - (currentWheelRotation % 360) + extraSpins + targetAngle;
+
+      document.getElementById('crunch-wheel').style.transform = `rotate(${currentWheelRotation}deg)`;
+
+      setTimeout(() => {
+        const winner = PRODUCTS[randomIndex];
+        document.getElementById('spin-result-box').innerHTML = `
+          <div class="animate-pop">
+            <span class="inline-block bg-kkYellow text-kkCharcoal text-xs font-display font-bold px-3 py-1 rounded-full border border-kkCharcoal">YOUR CRUNCH DESTINY ✨</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-kkRed mt-2">${winner.name}</h3>
+            <p class="text-sm text-gray-600 mt-1">${winner.desc}</p>
+            <div class="mt-4 bg-orange-50 p-3.5 rounded-2xl border border-orange-200 text-sm">
+              <strong class="text-kkOrange">🎯 Desi Snack Challenge:</strong> ${winner.challenge}
+            </div>
+            <button onclick="addToCart('${winner.id}', 20)" class="mt-5 w-full sm:w-auto bg-kkRed hover:bg-kkDarkRed text-white font-display font-bold px-6 py-3 rounded-2xl border-2 border-kkCharcoal kk-btn-shadow cursor-pointer">
+              Add ${winner.name} (₹20) to Cart 🛒
+            </button>
+          </div>
+        `;
+        isSpinning = false;
+      }, 4250);
+    });
+
+    // =========================================================================
+    // 10. SHOPPING CART DRAWER LOGIC
+    // =========================================================================
+    window.addToCart = function(productId, price) {
+      try {
+        const p = PRODUCTS.find(item => item.id === productId);
+        if (!p) return;
+
+        const key = `${productId}-${price}`;
+        const existing = cart.find(item => item.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          const sizeObj = PACK_SIZES.find(s => s.price === price) || PACK_SIZES[2];
+          cart.push({
+            key,
+            id: p.id,
+            name: p.name,
+            sizeLabel: `${sizeObj.label} (${sizeObj.weight})`,
+            price,
+            qty: 1,
+            color: p.primary
+          });
+        }
+        updateCartUI();
+        showToast(`Added ${p.name} (₹${price}) to your cart! 🔥`);
+      } catch (err) {
+        console.error('Cart error:', err);
+      }
+    };
+
+    window.updateCartQty = function(key, delta) {
+      const idx = cart.findIndex(item => item.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-total-price').textContent = `₹${totalPrice}`;
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="text-6xl mb-4">🥨</div>
+            <h3 class="font-display font-bold text-xl text-kkCharcoal">Your Cart is Empty!</h3>
+            <p class="text-sm text-gray-500 mt-1 max-w-xs">Add some chatpata Kutkut Kutre packs to start crunching.</p>
+          </div>
+        `;
+        footer.classList.add('opacity-50', 'pointer-events-none');
+      } else {
+        footer.classList.remove('opacity-50', 'pointer-events-none');
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-orange-50/70 p-3.5 rounded-2xl border-2 border-kkCharcoal/10">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-display font-bold text-xs border-2 border-kkCharcoal" style="background: ${item.color};">KK</div>
+              <div>
+                <h4 class="font-display font-bold text-sm text-kkCharcoal leading-tight">${item.name}</h4>
+                <p class="text-xs text-gray-500">${item.sizeLabel}</p>
+                <p class="text-sm font-bold text-kkRed mt-0.5">₹${item.price * item.qty}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-xl border-2 border-kkCharcoal">
+              <button onclick="updateCartQty('${item.key}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-kkRed cursor-pointer">−</button>
+              <span class="font-display font-bold text-sm w-5 text-center">${item.qty}</span>
+              <button onclick="updateCartQty('${item.key}', 1)" class="w-6 h-6 flex items-center justify-center font-bold text-kkGreen cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    const cartOverlay = document.getElementById('cart-overlay');
+    document.getElementById('open-cart-btn').addEventListener('click', () => cartOverlay.classList.remove('hidden'));
+    document.getElementById('close-cart-btn').addEventListener('click', () => cartOverlay.classList.add('hidden'));
+    cartOverlay.addEventListener('click', (e) => { if (e.target.id === 'cart-overlay') cartOverlay.classList.add('hidden'); });
+
+    document.getElementById('place-order-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      cart = [];
+      updateCartUI();
+
+      document.getElementById('cart-items-container').innerHTML = `
+        <div class="relative overflow-hidden h-full flex flex-col items-center justify-center text-center py-10 animate-pop">
+          <div class="pointer-events-none absolute inset-0 flex justify-around">
+            <span class="text-2xl" style="animation: confettiDrop 1.7s ease-out forwards;">🎉</span>
+            <span class="text-2xl" style="animation: confettiDrop 2.1s ease-out forwards;">🌶️</span>
+            <span class="text-2xl" style="animation: confettiDrop 1.5s ease-out forwards;">✨</span>
+            <span class="text-2xl" style="animation: confettiDrop 2.3s ease-out forwards;">🔥</span>
+          </div>
+          <div class="w-20 h-20 rounded-full bg-kkGreen text-white flex items-center justify-center text-4xl border-4 border-kkCharcoal mb-4">✓</div>
+          <h3 class="font-display font-bold text-2xl text-kkCharcoal">Order Confirmed!</h3>
+          <p class="text-gray-600 text-sm mt-2 max-w-xs">
+            Your Kutkut Kutre crunch box worth <strong class="text-kkRed">₹${total}</strong> is on its way!
+          </p>
+          <button onclick="document.getElementById('cart-overlay').classList.add('hidden'); updateCartUI();" class="mt-6 bg-kkYellow text-kkCharcoal font-display font-bold px-6 py-2.5 rounded-xl border-2 border-kkCharcoal cursor-pointer">
+            Continue Shopping
+          </button>
+        </div>
+      `;
+    });
+
+    // =========================================================================
+    // 11. CONTACT FORM, TOAST & MOBILE MENU
+    // =========================================================================
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-kkCharcoal text-kkYellow font-display font-bold text-sm px-5 py-3 rounded-2xl border-2 border-kkYellow shadow-xl animate-pop';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      showToast(`Thank you, ${name || 'Friend'}! Kutkut Kutre Care received your message. 🌶️`);
+      e.target.reset();
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // =========================================================================
+    // 12. INITIALIZE WEBSITE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeroSlide();
+      resetAutoPlay();
+      renderFilters();
+      renderProductsGrid();
+      renderRecipesGrid();
+      buildWheelSVG();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
